@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "EASLT"
-version = "0.1.0"
+version = "1.0.0"
 description = "Cross-validated shifted-log transformation with strict inversion"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -32,7 +32,7 @@ dependencies = [
 
 [project.optional-dependencies]
 test = ["pytest>=7", "pytest-cov>=4"]
-dev = ["pytest>=7", "pytest-cov>=4", "build>=1", "ruff>=0.3"]
+dev = ["pytest>=7", "pytest-cov>=4", "build>=1", "ruff>=0.3", "twine>=5"]
 
 [project.urls]
 Homepage = "https://github.com/AkmalHusain2003/enhanced-automatic-shifted-log"
