@@ -59,7 +59,7 @@ def _forward(x, kind, beta, shift, max_shifted, epsilon=1e-12):
     elif kind == "negative":
         arg = max_shifted - shifted + abs(beta) + 1.0
     else:
-        raise ValueError(f"Unknown transformation kind: {kind})
+        raise ValueError(f"Unknown transformation kind: {kind}")
     if np.any(np.isfinite(arg) & (arg <= 0)):
         raise ValueError("Transformation domain violation: logarithm argument must be positive.")
     with np.errstate(divide="raise", invalid="raise", over="raise"):
