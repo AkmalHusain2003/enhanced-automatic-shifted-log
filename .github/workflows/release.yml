@@ -26,7 +26,7 @@ jobs:
 
           tag = os.environ["GITHUB_REF_NAME"]
           version = tomllib.loads(Path("pyproject.toml").read_text())["project"]["version"]
-          if not re.fullmatch(r"v\\d+\\.\\d+\\.\\d+", tag):
+          if not re.fullmatch(r"v\d+\.\d+\.\d+", tag):
               raise SystemExit(f"Invalid release tag: {tag}")
           if tag != f"v{version}":
               raise SystemExit(f"Tag {tag} does not match pyproject version {version}")
