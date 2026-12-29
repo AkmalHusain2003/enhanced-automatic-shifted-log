@@ -81,7 +81,7 @@ def _inverse(y, kind, beta, shift, max_shifted):
         return powered - beta - shift
     if kind == "negative":
         return max_shifted + abs(beta) + 1.0 - powered - shift
-    raise ValueError("Unknown transformation kind: {}".format(kind))
+    raise ValueError(f"Unknown transformation kind: {kind}")
 
 
 def _shape_metrics(x):
