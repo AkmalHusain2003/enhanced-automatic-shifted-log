@@ -114,7 +114,7 @@ subject to floating-point overflow limits. With `winsorize=True`, exact recovery
 is mathematically impossible because multiple original values are mapped to
 the same clipped boundary; inverse transformation is deliberately disabled.
 
-## API changes in 0.1.0
+## API changes in 1.0.0
 
 This is a correctness-first API redesign. The previous Monte Carlo weight
 search, heuristic normality classifier, automatic winsorization, transform-time
