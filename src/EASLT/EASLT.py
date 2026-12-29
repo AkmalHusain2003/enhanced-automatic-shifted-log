@@ -6,6 +6,7 @@ normality loss. Fitted domain and scaling parameters are immutable at transform 
 from __future__ import annotations
 
 import warnings
+
 import numpy as np
 import pandas as pd
 from scipy import stats
@@ -58,7 +59,7 @@ def _forward(x, kind, beta, shift, max_shifted, epsilon=1e-12):
     elif kind == "negative":
         arg = max_shifted - shifted + abs(beta) + 1.0
     else:
-        raise ValueError("Unknown transformation kind: {}".format(kind))
+        raise ValueError(f"Unknown transformation kind: {kind})
     if np.any(np.isfinite(arg) & (arg <= 0)):
         raise ValueError("Transformation domain violation: logarithm argument must be positive.")
     with np.errstate(divide="raise", invalid="raise", over="raise"):
@@ -98,7 +99,7 @@ def _shape_metrics(x):
         with warnings.catch_warnings():
             warnings.simplefilter("ignore", FutureWarning)
             ad = float(stats.anderson(z, dist="norm").statistic)
-    except Exception:
+    except (ValueError, FloatingPointError, OverflowError):
         ad = np.inf
     skewness = float(abs(stats.skew(z, bias=False)))
     excess_kurtosis = float(abs(stats.kurtosis(z, fisher=True, bias=False)))
@@ -317,7 +318,7 @@ class AutomaticShiftedLogTransformer(BaseEstimator, TransformerMixin):
             finite = np.isfinite(x)
             clean = x[finite]
             if clean.size == 0:
-                raise ValueError("Feature at column index {} contains no finite observations.".format(j))
+                raise ValueError(f"Feature at column index {j} contains no finite observations.")
             if self.winsorize:
                 lower, upper = np.quantile(clean, self.winsor_quantiles)
             else:
@@ -352,7 +353,7 @@ class AutomaticShiftedLogTransformer(BaseEstimator, TransformerMixin):
 
     def _check_schema(self, values, names):
         if values.shape[1] != self.n_features_in_:
-            raise ValueError("X has {} features; expected {}.".format(values.shape[1], self.n_features_in_))
+            raise ValueError(f"X has {values.shape[1]} features; expected {self.n_features_in_}.")
         if self.feature_names_in_ is not None:
             if names is None:
                 raise ValueError("This transformer was fitted with named DataFrame columns; transform must use a DataFrame.")
@@ -402,7 +403,7 @@ class AutomaticShiftedLogTransformer(BaseEstimator, TransformerMixin):
         if input_features is None:
             if self.feature_names_in_ is not None:
                 return self.feature_names_in_.astype(object, copy=True)
-            return np.asarray(["x{}".format(i) for i in range(self.n_features_in_)], dtype=object)
+            return np.asarray([f"x{i}" for i in range(self.n_features_in_)], dtype=object)
         features = np.asarray(input_features, dtype=object)
         if features.shape != (self.n_features_in_,):
             raise ValueError("input_features must have length n_features_in_.")
@@ -429,7 +430,7 @@ class AutomaticShiftedLogTransformer(BaseEstimator, TransformerMixin):
 
     def evaluate_transformation_quality(self, X):
         self._check_fitted()
-        original, is_frame, names, _ = _as_2d_numeric(X)
+        original, _is_frame, _names, _ = _as_2d_numeric(X)
         transformed = self.transform(X)
         transformed_values = transformed.to_numpy() if isinstance(transformed, pd.DataFrame) else transformed
         report = {}
