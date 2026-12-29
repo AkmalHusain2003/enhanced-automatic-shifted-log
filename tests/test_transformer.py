@@ -29,8 +29,8 @@ def test_domain_violation_is_explicit():
 
 
 def _small_transformer(**kwargs):
-    params = dict(beta_range=(-2.0, 2.0), cv=3, n_reference=32,
-                  min_improvement=0.0, random_state=7)
+    params = {"beta_range": (-2.0, 2.0), "cv": 3, "n_reference": 32,
+              "min_improvement": 0.0, "random_state": 7}
     params.update(kwargs)
     return AutomaticShiftedLogTransformer(**params)
 
