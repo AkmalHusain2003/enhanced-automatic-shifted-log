@@ -45,15 +45,13 @@ positive and negative infinity are rejected.
 Each feature is evaluated independently. EASLT compares identity against
 candidate shifted-log branches:
 
-\[
-T_0(x)=\log_{10}(x+s+1),
-\]
-\[
-T_{\beta>0}(x)=\log_{10}(x+s+\beta),
-\]
-\[
-T_{\beta<0}(x)=\log_{10}(M-(x+s)+|\beta|+1),
-\]
+
+$$T_0(x) = \log_{10}(x + s + 1)$$
+
+$$T_{\beta \gt 0}(x) = \log_{10}(x + s + \beta)$$
+
+$$T_{\beta \lt 0}(x) = \log_{10}(M - (x + s) + |\beta| + 1)$$
+
 
 where `s` and `M=max(x+s)` are estimated on the training fold and held fixed
 when that fold's validation data are transformed. Beta zero is a genuine log
